@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Six contest sites, and a date parser for each — Pranay Vishwakarma</title>
+  <meta name="description" content="Contest Calendar gathers upcoming competitive-programming contests into one filterable list. Every site writes its dates differently, so every site gets its own parser.">
+  <meta name="author" content="Pranay Vishwakarma">
+  <meta name="theme-color" content="#faf9f7">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Six contest sites, and a date parser for each — Pranay Vishwakarma">
+  <meta property="og:description" content="Contest Calendar gathers upcoming competitive-programming contests into one filterable list. Every site writes its dates differently, so every site gets its own parser.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@400,401,500,600&display=swap">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <main id="main" tabindex="-1" class="page page--wide" style="--select: var(--color-accent-teal)">
+    <nav class="nav" aria-label="Sections">
+      <a class="nav__home" href="../../index.html">pranay</a>
+      <div class="nav__links">
+        <a class="nav__link" href="../../index.html#work" style="--tint: var(--color-accent-teal)">Work</a>
+        <a class="nav__link" href="../../index.html#builds" style="--tint: var(--color-accent-clay)">Builds</a>
+        <a class="nav__link nav__link--here" href="../index.html" style="--tint: var(--color-accent-plum)" aria-current="page">Writing</a>
+        <a class="nav__link" href="../../index.html#experience" style="--tint: var(--color-accent-indigo)">Experience</a>
+      </div>
+      <a class="nav__cta" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Work with me<span class="sr-only">, by email</span></a>
+    </nav>
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">pranay</a><span class="crumbs__sep">/</span>
+      <a href="../index.html">Writing</a><span class="crumbs__sep">/</span>
+      <span class="crumbs__here">Contest Calendar</span>
+    </nav>
+
+    <article class="letter">
+      <header>
+        <h1 class="letter__title">Six contest sites, and a date parser for each</h1>
+        <p class="letter__sub">Contest Calendar gathers upcoming competitive-programming contests into one filterable list. Every site writes its dates differently, so every site gets its own parser.</p>
+        <div class="byline">
+          <span class="byline__mark" style="--tint: var(--color-accent-teal)" aria-hidden="true">Ca</span>
+          <div>
+            <p class="byline__who">Contest Calendar<span class="dot">·</span>Solo project</p>
+            <p class="byline__when">Sep 2024 — Dec 2024<span class="dot">·</span>2 min read<span class="dot">·</span><a href="https://contest-calender-three.vercel.app" rel="noreferrer" target="_blank">Live demo</a><span class="dot">·</span><a href="https://github.com/Pranay0083/contest-calender-frontend" rel="noreferrer" target="_blank">Frontend</a><span class="dot">·</span><a href="https://github.com/Pranay0083/scrapperContestCalendar" rel="noreferrer" target="_blank">Scraper</a></p>
+          </div>
+        </div>
+        <ul class="chips" aria-label="Built with">
+          <li class="tag" style="--tint: var(--color-accent-green)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Node.js</li>
+          <li class="tag" style="--tint: var(--color-accent-teal)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Selenium</li>
+          <li class="tag" style="--tint: var(--color-accent-ochre)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Cheerio</li>
+          <li class="tag" style="--tint: var(--color-accent-clay)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>React</li>
+          <li class="tag" style="--tint: var(--color-accent-indigo)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>MongoDB</li>
+        </ul>
+      </header>
+
+      <hr class="letter__fold">
+
+      <div class="prose">
+<h2>Why</h2>
+<p>From the README: “many of my peers often miss coding contests simply because they are unaware of them.” The contests are spread across half a dozen sites, and nobody checks all of them.</p>
+
+<h2>Scraping</h2>
+<p>The scraper covers six platforms across eight pages: AtCoder, CodeChef, Codeforces, GeeksforGeeks, LeetCode and three pages of Code360. These pages build their content with JavaScript, so a plain HTTP request gets back an empty shell. Instead, the scraper drives a hidden Chrome window with Selenium, waits 5 or 10 seconds for the page to fill in, and then reads the HTML with CSS selectors.</p>
+
+<h2>Every site writes dates its own way</h2>
+<p>The hard part was the dates. <mark>No two sites format them the same</mark>, so each one has its own parser that turns its format into a standard ISO timestamp:</p>
+<ul>
+<li>LeetCode shows only a countdown, like “1d 2h 3m 4s”, so the parser adds it to the current time.</li>
+<li>Codeforces gives time-zone offsets as decimal hours, like “UTC+5.5”, which have to become minutes.</li>
+<li>Contests that have already started are saved as “Live Now” instead of a start time.</li>
+</ul>
+
+<h2>The trade-off I’d change</h2>
+<p>Each run deletes every saved contest, then inserts what it just found. That keeps the data simple and never leaves old contests behind. But if a run fails halfway, the calendar is empty. And since the page shows “Server is waking up…” whenever the list is empty, it can’t tell a failed scrape from a sleeping server.</p>
+<p>The better pattern is to write the new results first and swap them in only when a run succeeds, or to update contests by ID and remove only the ones that a successful run didn’t see.</p>
+
+<h2>What’s not finished</h2>
+<p>A Telegram bot can link a chat to an account, but it doesn’t send reminders yet. Scraping also runs by hand or through an API call, not on a schedule.</p>
+      </div>
+    </article>
+
+    <nav class="pager" aria-label="More posts">
+      <a class="pager__link card" href="../amazon-ml-challenge/index.html">
+        <p class="pager__dir">← Newer</p>
+        <p class="pager__title">Pricing products from their descriptions, and the 53% wall</p>
+      </a>
+      <a class="pager__link pager__link--next card" href="../2048/index.html">
+        <p class="pager__dir">Older →</p>
+        <p class="pager__title">What my first 2048 got wrong</p>
+      </a>
+    </nav>
+
+    <aside class="invite card" aria-label="Work with me">
+      <span class="stamp" aria-hidden="true"><span class="stamp__face">pv</span></span>
+      <div class="invite__say">
+        <p class="invite__title">Work with me</p>
+        <p class="invite__line">Hiring for an engineering role, or have something you want built? Tell me what you have in mind.</p>
+      </div>
+      <a class="invite__do" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Send me a note<span class="sr-only"> about working together, by email</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      </a>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__line">
+      <span>Pranay Vishwakarma</span>
+      <span class="footer__year">2026</span>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js"></script>
+</body>
+</html>

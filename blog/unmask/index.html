@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A security report that refuses to say “safe” — Pranay Vishwakarma</title>
+  <meta name="description" content="UNMASK checks whether a published npm package matches the source commit it claims to come from. We built it overnight at a hackathon. I led the team and built the website.">
+  <meta name="author" content="Pranay Vishwakarma">
+  <meta name="theme-color" content="#faf9f7">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A security report that refuses to say “safe” — Pranay Vishwakarma">
+  <meta property="og:description" content="UNMASK checks whether a published npm package matches the source commit it claims to come from. We built it overnight at a hackathon. I led the team and built the website.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@400,401,500,600&display=swap">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <main id="main" tabindex="-1" class="page page--wide" style="--select: var(--color-accent-ochre)">
+    <nav class="nav" aria-label="Sections">
+      <a class="nav__home" href="../../index.html">pranay</a>
+      <div class="nav__links">
+        <a class="nav__link" href="../../index.html#work" style="--tint: var(--color-accent-teal)">Work</a>
+        <a class="nav__link" href="../../index.html#builds" style="--tint: var(--color-accent-clay)">Builds</a>
+        <a class="nav__link nav__link--here" href="../index.html" style="--tint: var(--color-accent-plum)" aria-current="page">Writing</a>
+        <a class="nav__link" href="../../index.html#experience" style="--tint: var(--color-accent-indigo)">Experience</a>
+      </div>
+      <a class="nav__cta" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Work with me<span class="sr-only">, by email</span></a>
+    </nav>
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">pranay</a><span class="crumbs__sep">/</span>
+      <a href="../index.html">Writing</a><span class="crumbs__sep">/</span>
+      <span class="crumbs__here">UNMASK</span>
+    </nav>
+
+    <article class="letter">
+      <header>
+        <h1 class="letter__title">A security report that refuses to say “safe”</h1>
+        <p class="letter__sub">UNMASK checks whether a published npm package matches the source commit it claims to come from. We built it overnight at a hackathon. I led the team and built the website.</p>
+        <div class="byline">
+          <span class="byline__mark" style="--tint: var(--color-accent-ochre)" aria-hidden="true">Um</span>
+          <div>
+            <p class="byline__who">UNMASK<span class="dot">·</span>Team lead, team of 4</p>
+            <p class="byline__when">Oct — Nov 2026<span class="dot">·</span>2 min read<span class="dot">·</span><a href="https://github.com/Vaiditya2207/unmask" rel="noreferrer" target="_blank">GitHub</a></p>
+          </div>
+        </div>
+        <ul class="chips" aria-label="Built with">
+          <li class="tag" style="--tint: var(--color-accent-teal)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Next.js</li>
+          <li class="tag" style="--tint: var(--color-accent-clay)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>React 19</li>
+          <li class="tag" style="--tint: var(--color-accent-indigo)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>TypeScript</li>
+          <li class="tag" style="--tint: var(--color-accent-ochre)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Docker</li>
+          <li class="tag" style="--tint: var(--color-accent-plum)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>npm supply chain</li>
+        </ul>
+        <p class="disclose">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          Built by Team Cappybara (4 people) in one night for a hackathon. I led the team and built the website. The analyzer, AI route, CLI and deployment were my teammates’ work.
+        </p>
+      </header>
+
+      <hr class="letter__fold">
+
+      <div class="prose">
+<h2>The gap</h2>
+<p>When you install an npm package, npm checks that the tarball matches its hash. It never checks that the tarball matches the source code on GitHub, which is the code people actually read. The flatmap-stream attack on npm, and the xz backdoor outside it, both shipped code that wasn’t in the source anyone reviewed.</p>
+
+<h2>What UNMASK does</h2>
+<p>Give it an exact <code>name@version</code>. It fetches the published tarball and the commit it claims to come from, unpacks both as plain data (nothing from the package is ever run), and compares them file by file.</p>
+<ul>
+<li>Every file ends up in exactly one state: byte-identical, changed, only in the tarball, or not compared.</li>
+<li>Fixed rules, such as an install script that isn’t in the source, decide the exit code before any AI is involved.</li>
+<li>An AI explanation is shown only if every line it quotes matches the bytes it cites. Otherwise it’s dropped.</li>
+<li>Archives have hard limits: 50 MiB compressed, 250 MiB unpacked, 20,000 entries. Links inside are listed, never followed.</li>
+</ul>
+
+<h2>My part: the website</h2>
+<p>I built the site the reports live on: the Next.js app with the home page, the npm package lookup and the report viewer, which renders the analyzer’s real report rather than a mock. I added package details and OSV security advisories to the report, packaged the site in Docker, and bundled the exact font files so the build never needs the network. I wrote 15 of the 17 non-merge commits that touch the web app.</p>
+
+<h2>Designing for “we don’t know”</h2>
+<p>The hardest design question was what to show when nothing is wrong. The obvious move is a big green “Safe”. But a clean result only means the tarball matches its source. The source itself can still be malicious, and UNMASK has no way to tell.</p>
+<p>So the viewer never says safe. <mark>A clean run is labelled “Not a safety verdict”</mark>, and the softer signals are marked as unproven. Differences aren’t automatically bad either. In the README’s example run on <code>zod@4.6.7</code>, 505 of the 840 files were only in the tarball, which is normal for a package that ships compiled code. The report has to say that plainly, or every user learns to ignore it.</p>
+<p>It’s a hackathon build, and the team hasn’t yet run an accuracy benchmark on real attacks. But the rule it taught me applies to any security tool: say exactly what you checked, and nothing more.</p>
+      </div>
+    </article>
+
+    <nav class="pager" aria-label="More posts">
+      <a class="pager__link card" href="../kortex-short-codes/index.html">
+        <p class="pager__dir">← Newer</p>
+        <p class="pager__title">Short codes that can’t be guessed and need no lookup</p>
+      </a>
+      <a class="pager__link pager__link--next card" href="../synth-price-distributions/index.html">
+        <p class="pager__dir">Older →</p>
+        <p class="pager__title">Forecasting the shape of a price move, not just its size</p>
+      </a>
+    </nav>
+
+    <aside class="invite card" aria-label="Work with me">
+      <span class="stamp" aria-hidden="true"><span class="stamp__face">pv</span></span>
+      <div class="invite__say">
+        <p class="invite__title">Work with me</p>
+        <p class="invite__line">Hiring for an engineering role, or have something you want built? Tell me what you have in mind.</p>
+      </div>
+      <a class="invite__do" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Send me a note<span class="sr-only"> about working together, by email</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      </a>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__line">
+      <span>Pranay Vishwakarma</span>
+      <span class="footer__year">2026</span>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kortex — Pranay Vishwakarma</title>
+  <meta name="description" content="A URL shortener with real-time click analytics, written in Go: consistent-hash sharding, Snowflake IDs, an event bus and a hand-written columnar store.">
+  <meta name="theme-color" content="#faf9f7">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@400,401,500,600&display=swap">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <main id="main" tabindex="-1" class="page page--wide" style="--select: var(--color-accent-indigo)">
+    <nav class="nav" aria-label="Sections">
+      <a class="nav__home" href="../../index.html">pranay</a>
+      <div class="nav__links">
+        <a class="nav__link nav__link--here" href="../../index.html#work" style="--tint: var(--color-accent-teal)" aria-current="page">Work</a>
+        <a class="nav__link" href="../../index.html#builds" style="--tint: var(--color-accent-clay)">Builds</a>
+        <a class="nav__link" href="../../index.html#experience" style="--tint: var(--color-accent-indigo)">Experience</a>
+      </div>
+      <a class="nav__cta" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Work with me<span class="sr-only">, by email</span></a>
+    </nav>
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">pranay</a><span class="crumbs__sep">/</span>
+      <a href="../../index.html#work">Work</a><span class="crumbs__sep">/</span>
+      <span class="crumbs__here">Kortex</span>
+    </nav>
+
+    <article class="letter">
+      <header>
+        <h1 class="letter__title">Kortex</h1>
+        <p class="letter__sub">A URL shortener with real-time click analytics, written in Go. Short links on the outside; sharding, ID generation, an event bus and a columnar store on the inside.</p>
+        <div class="byline">
+          <img class="byline__logo" src="../../assets/logos/kortex.svg" alt="" width="36" height="36">
+          <div>
+            <p class="byline__who">Solo project</p>
+            <p class="byline__when">Apr 2026 — Nov 2026<span class="dot">·</span><a href="https://kortex.nstsdc.org" rel="noreferrer" target="_blank">kortex.nstsdc.org</a><span class="dot">·</span><a href="https://github.com/Pranay0083/Kortex-io" rel="noreferrer" target="_blank">GitHub</a></p>
+          </div>
+        </div>
+        <ul class="chips" aria-label="What Kortex does">
+          <li class="tag" style="--tint: var(--color-accent-indigo)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Consistent hashing</li>
+          <li class="tag" style="--tint: var(--color-accent-clay)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Snowflake IDs</li>
+          <li class="tag" style="--tint: var(--color-accent-plum)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Event bus</li>
+          <li class="tag" style="--tint: var(--color-accent-green)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Columnar store</li>
+          <li class="tag" style="--tint: var(--color-accent-ochre)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Bloom filter</li>
+          <li class="tag" style="--tint: var(--color-accent-teal)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Live</li>
+        </ul>
+        <p class="disclose">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          Throughput numbers come from Kortex’s built-in load generator and micro-benchmarks, not organic traffic.
+        </p>
+      </header>
+
+      <hr class="letter__fold">
+
+      <div class="prose">
+        <figure>
+          <img src="../../assets/work/kortex.jpg" alt="The Kortex landing page: the headline “Short links, with every click counted.” beside a list of link features such as custom aliases, expiry, QR codes and click analytics." width="1280" height="720">
+          <figcaption>The landing page at kortex.nstsdc.org.</figcaption>
+        </figure>
+
+        <h2 id="what-it-is">What it is</h2>
+        <p>Kortex shortens links and records every click as it happens: where it came from, what opened it, and whether it was a bot. It has custom aliases, 301 or 302 redirects, expiry dates, QR codes, and a dashboard with live clicks and breakdowns by country, referrer, device, browser and OS.</p>
+        <p>It is about <strong>12k lines</strong>: 6.7k of Go (chi, pgx, go-redis) and 5.4k of React 19. One binary serves both the API and the app, with 38 REST endpoints and 88 automated tests.</p>
+
+        <h2 id="sharding">Where a link lives</h2>
+        <p>Links are spread over 4 PostgreSQL tables by a <strong>consistent-hash ring</strong> with 160 virtual nodes. The point of the ring is what happens when you add a shard:</p>
+        <p><mark>Going from 4 to 5 shards moves 20.44% of keys on the ring, against 79.85% with plain modulo hashing.</mark></p>
+
+        <h2 id="ids">IDs that never collide</h2>
+        <p>Every link gets a <strong>Snowflake ID</strong>: 41 bits of time, 10 of node, 12 of sequence. The generator handles the clock moving backwards and running out of sequence numbers within one millisecond. In tests it produced 500K IDs with 0 collisions, at 4.08M IDs a second.</p>
+        <p>Raw Snowflake IDs are guessable, so the short code isn’t the ID itself. The ID is multiplied by an odd constant mod 2<sup>64</sup>, which can be undone with its modular inverse, and Base62-encoded into 11 characters. Decoding a short code needs no database lookup.</p>
+
+        <h2 id="redirects">The redirect path</h2>
+        <ul>
+          <li>Redirects check Redis first and fall back to Postgres. New links are written to Redis straight away.</li>
+          <li>On boot, the hottest links are loaded into Redis in one pipelined round trip.</li>
+          <li>A <strong>Bloom filter</strong> (1% false-positive rate, measured) keeps floods of made-up codes away from the database.</li>
+          <li>Errors say what happened: 404 for a missing link, 410 for a disabled or expired one, and 503 when the database is down, instead of a misleading 404.</li>
+        </ul>
+
+        <h2 id="clicks">Counting clicks without slowing redirects</h2>
+        <p>A redirect should never wait on analytics, so analytics is eventually consistent by design.</p>
+        <ul>
+          <li>Clicks go onto a Kafka-style event bus, partitioned by short code so each link’s events stay in order, with offset commits and a bounded log.</li>
+          <li>Sending never blocks. If the buffer is full, the event is dropped and counted, so overload shows up on a dashboard instead of in redirect latency.</li>
+          <li>Each consumer takes up to 4,000 events every 50 ms.</li>
+          <li>Click counts are kept in memory and written every 2 seconds as one batched <code>UPDATE … FROM (VALUES …)</code> per shard.</li>
+        </ul>
+
+        <h2 id="columnar">A small ClickHouse</h2>
+        <p>Click events land in a columnar store modelled on ClickHouse’s MergeTree: data partitioned by day into immutable column parts, strings dictionary-encoded, and background merges every 4 seconds into time-sorted parts.</p>
+        <p>Materialized views keep per-link counts by minute, hour and day, so a query costs one read per time bucket instead of one per row. That made queries <strong>490.9× faster</strong>, and a “query race” endpoint shows the raw and pre-computed answers side by side with identical totals. Ingestion runs at <strong>296,555 events a second</strong>.</p>
+
+        <h2 id="load">Load test</h2>
+        <p>An admin-only load generator fires redirects at 16 reserved benchmark links, so it never touches real or demo analytics.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Measure</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td>Redirects in 60 s</td><td>2,041,654</td></tr>
+              <tr><td>Average throughput</td><td>34,023 requests/s</td></tr>
+              <tr><td>Peak throughput</td><td>66,683 requests/s</td></tr>
+              <tr><td>Median latency</td><td>10.19 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="rest">Security and operations</h2>
+        <ul>
+          <li>bcrypt passwords, HttpOnly cookies, and single-use refresh tokens with replay detection.</li>
+          <li>Login takes the same time for unknown emails, so nobody can tell which accounts exist.</li>
+          <li>The server refuses to start with a weak JWT secret.</li>
+          <li>A three-stage Docker build into a non-root Alpine image, CI on GitHub Actions with <code>go test -race</code>, deployed behind Cloudflare with Neon Postgres.</li>
+          <li>An ops dashboard for cache hit rate, partition lag, dropped events, shard spread, goroutines and heap.</li>
+        </ul>
+      </div>
+    </article>
+
+    <aside class="invite card" aria-label="Work with me">
+      <span class="stamp" aria-hidden="true"><span class="stamp__face">pv</span></span>
+      <div class="invite__say">
+        <p class="invite__title">Work with me</p>
+        <p class="invite__line">Hiring for an engineering role, or have something you want built? Tell me what you have in mind.</p>
+      </div>
+      <a class="invite__do" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Send me a note<span class="sr-only"> about working together, by email</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      </a>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__line">
+      <span>Pranay Vishwakarma</span>
+      <span class="footer__year">2026</span>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js"></script>
+</body>
+</html>

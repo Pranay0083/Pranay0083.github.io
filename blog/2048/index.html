@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>What my first 2048 got wrong — Pranay Vishwakarma</title>
+  <meta name="description" content="A 2048 clone in plain JavaScript from March 2024, and one of the first things I built. Reading it again, most of its bugs come from one early decision.">
+  <meta name="author" content="Pranay Vishwakarma">
+  <meta name="theme-color" content="#faf9f7">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What my first 2048 got wrong — Pranay Vishwakarma">
+  <meta property="og:description" content="A 2048 clone in plain JavaScript from March 2024, and one of the first things I built. Reading it again, most of its bugs come from one early decision.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@400,401,500,600&display=swap">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <main id="main" tabindex="-1" class="page page--wide" style="--select: var(--color-accent-clay)">
+    <nav class="nav" aria-label="Sections">
+      <a class="nav__home" href="../../index.html">pranay</a>
+      <div class="nav__links">
+        <a class="nav__link" href="../../index.html#work" style="--tint: var(--color-accent-teal)">Work</a>
+        <a class="nav__link" href="../../index.html#builds" style="--tint: var(--color-accent-clay)">Builds</a>
+        <a class="nav__link nav__link--here" href="../index.html" style="--tint: var(--color-accent-plum)" aria-current="page">Writing</a>
+        <a class="nav__link" href="../../index.html#experience" style="--tint: var(--color-accent-indigo)">Experience</a>
+      </div>
+      <a class="nav__cta" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Work with me<span class="sr-only">, by email</span></a>
+    </nav>
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">pranay</a><span class="crumbs__sep">/</span>
+      <a href="../index.html">Writing</a><span class="crumbs__sep">/</span>
+      <span class="crumbs__here">2048</span>
+    </nav>
+
+    <article class="letter">
+      <header>
+        <h1 class="letter__title">What my first 2048 got wrong</h1>
+        <p class="letter__sub">A 2048 clone in plain JavaScript from March 2024, and one of the first things I built. Reading it again, most of its bugs come from one early decision.</p>
+        <div class="byline">
+          <span class="byline__mark" style="--tint: var(--color-accent-clay)" aria-hidden="true">2k</span>
+          <div>
+            <p class="byline__who">2048<span class="dot">·</span>Solo project</p>
+            <p class="byline__when">Mar 2024<span class="dot">·</span>2 min read<span class="dot">·</span><a href="https://github.com/Pranay0083/2048-Game" rel="noreferrer" target="_blank">GitHub</a></p>
+          </div>
+        </div>
+        <ul class="chips" aria-label="Built with">
+          <li class="tag" style="--tint: var(--color-accent-ochre)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>JavaScript</li>
+          <li class="tag" style="--tint: var(--color-accent-clay)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>HTML</li>
+          <li class="tag" style="--tint: var(--color-accent-indigo)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>CSS</li>
+        </ul>
+      </header>
+
+      <hr class="letter__fold">
+
+      <div class="prose">
+<h2>What it is</h2>
+<p>2048 is Gabriele Cirulli’s game. This is my copy, written to learn how to work with the DOM. It’s a 4 × 4 grid played with the arrow keys: tiles slide, equal neighbours merge, and a new tile appears in a random empty cell (a 2 nine times out of ten, otherwise a 4). It keeps score, notices when you reach 2048, and ends when there’s no empty cell and no equal neighbours left. The whole thing is 264 lines of JavaScript.</p>
+
+<h2>The bugs</h2>
+<ul>
+<li><strong>Merges go the wrong way.</strong> They always run left to right, whatever the direction. Moving right on <code>[2, 2, 2, 0]</code> gives <code>[0, 0, 4, 2]</code>. The real game gives <code>[0, 0, 2, 4]</code>, because the tiles nearest the wall merge first. Moving down has the same problem.</li>
+<li><strong>A move that changes nothing still adds a tile.</strong> In the real game, a move that can’t slide anything does nothing.</li>
+<li><strong>Restart is half a restart.</strong> It clears the score on screen but not the variable behind it, so the old score comes back. After a win, it doesn’t turn the keys back on.</li>
+<li>Empty cells show “0”, and tiles aren’t coloured by value.</li>
+</ul>
+
+<h2>The decision behind them</h2>
+<p><mark>The game’s state lived in the page.</mark> Each tile’s value was simply the text inside its <code>&lt;div&gt;</code>. Every move read numbers out of the DOM, did arithmetic on them, and wrote them back.</p>
+<p>That makes the simple questions hard. Did this move change anything? There’s no clean “before” to compare with. Merging in the right direction? Each direction got its own hand-written slide function, but the merge was written once for rows and once for columns, both running the same way.</p>
+<p>Keep the board in an array and draw the page from it, and most of these fix themselves. Compare the array before and after to spot a move that did nothing. Write the merge once for “left”, and get the other three directions by reversing or transposing the board. That’s the habit this little game taught me: the page shows the state, it shouldn’t be the state.</p>
+      </div>
+    </article>
+
+    <nav class="pager" aria-label="More posts">
+      <a class="pager__link card" href="../contest-calendar/index.html">
+        <p class="pager__dir">← Newer</p>
+        <p class="pager__title">Six contest sites, and a date parser for each</p>
+      </a>
+    </nav>
+
+    <aside class="invite card" aria-label="Work with me">
+      <span class="stamp" aria-hidden="true"><span class="stamp__face">pv</span></span>
+      <div class="invite__say">
+        <p class="invite__title">Work with me</p>
+        <p class="invite__line">Hiring for an engineering role, or have something you want built? Tell me what you have in mind.</p>
+      </div>
+      <a class="invite__do" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Send me a note<span class="sr-only"> about working together, by email</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      </a>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__line">
+      <span>Pranay Vishwakarma</span>
+      <span class="footer__year">2026</span>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js"></script>
+</body>
+</html>

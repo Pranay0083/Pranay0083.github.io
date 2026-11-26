@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reopening my first full-stack app found an admin backdoor — Pranay Vishwakarma</title>
+  <meta name="description" content="ThinkBox is an online-course platform I built in 2024. When I came back to it in 2026, the first thing I found was that anyone could sign up as an admin.">
+  <meta name="author" content="Pranay Vishwakarma">
+  <meta name="theme-color" content="#faf9f7">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Reopening my first full-stack app found an admin backdoor — Pranay Vishwakarma">
+  <meta property="og:description" content="ThinkBox is an online-course platform I built in 2024. When I came back to it in 2026, the first thing I found was that anyone could sign up as an admin.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@400,401,500,600&display=swap">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <main id="main" tabindex="-1" class="page page--wide" style="--select: var(--color-accent-teal)">
+    <nav class="nav" aria-label="Sections">
+      <a class="nav__home" href="../../index.html">pranay</a>
+      <div class="nav__links">
+        <a class="nav__link" href="../../index.html#work" style="--tint: var(--color-accent-teal)">Work</a>
+        <a class="nav__link" href="../../index.html#builds" style="--tint: var(--color-accent-clay)">Builds</a>
+        <a class="nav__link nav__link--here" href="../index.html" style="--tint: var(--color-accent-plum)" aria-current="page">Writing</a>
+        <a class="nav__link" href="../../index.html#experience" style="--tint: var(--color-accent-indigo)">Experience</a>
+      </div>
+      <a class="nav__cta" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Work with me<span class="sr-only">, by email</span></a>
+    </nav>
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">pranay</a><span class="crumbs__sep">/</span>
+      <a href="../index.html">Writing</a><span class="crumbs__sep">/</span>
+      <span class="crumbs__here">ThinkBox</span>
+    </nav>
+
+    <article class="letter">
+      <header>
+        <h1 class="letter__title">Reopening my first full-stack app found an admin backdoor</h1>
+        <p class="letter__sub">ThinkBox is an online-course platform I built in 2024. When I came back to it in 2026, the first thing I found was that anyone could sign up as an admin.</p>
+        <div class="byline">
+          <span class="byline__mark" style="--tint: var(--color-accent-teal)" aria-hidden="true">Tb</span>
+          <div>
+            <p class="byline__who">ThinkBox<span class="dot">·</span>Solo project</p>
+            <p class="byline__when">Sep 2024 — Mar 2026<span class="dot">·</span>2 min read<span class="dot">·</span><a href="https://think-box-an-e-learning-platform.vercel.app" rel="noreferrer" target="_blank">Live demo</a><span class="dot">·</span><a href="https://github.com/Pranay0083/Think-Box-an-E-learning-Platform" rel="noreferrer" target="_blank">Frontend</a><span class="dot">·</span><a href="https://github.com/Pranay0083/Thinkbox-backend" rel="noreferrer" target="_blank">Backend</a></p>
+          </div>
+        </div>
+        <ul class="chips" aria-label="Built with">
+          <li class="tag" style="--tint: var(--color-accent-clay)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>React 19</li>
+          <li class="tag" style="--tint: var(--color-accent-indigo)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Express</li>
+          <li class="tag" style="--tint: var(--color-accent-green)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>MongoDB</li>
+          <li class="tag" style="--tint: var(--color-accent-ochre)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>JWT</li>
+        </ul>
+      </header>
+
+      <hr class="letter__fold">
+
+      <div class="prose">
+<h2>What it is</h2>
+<p>Students browse video courses and enrol; teachers publish them. A course holds modules, a module holds lessons, and each lesson is a video. The React frontend talks to an Express and MongoDB API with 18 endpoints. Log-in uses JWTs and bcrypt, there are three roles (student, teacher and admin), only teachers and admins can create or change courses, and edits check that the course is yours.</p>
+<p>I built most of it between September and December 2024. In March 2026 I came back to harden it.</p>
+
+<h2>The backdoor</h2>
+<p>The sign-up handler copied the <code>role</code> field straight from the request. The form only ever sent “student” or “teacher”, but the API doesn’t know about the form. <mark>Anyone with <code>curl</code> could send <code>"role": "admin"</code> and get an admin account.</mark> It’s a classic called mass assignment: trusting a request body to contain only the fields your own UI puts in it.</p>
+
+<h2>And a leak</h2>
+<p>Failed log-ins gave two different messages: one when the email had no account, another when the password was wrong. That lets anyone test a list of emails and learn which ones are registered.</p>
+
+<h2>The fixes</h2>
+<ul>
+<li>Every write now accepts only a whitelist of fields, and new accounts are always students.</li>
+<li>Both log-in failures return the same “Invalid email or password”.</li>
+<li>Security headers with Helmet, a rate limit of 50 requests per 15 minutes on the auth routes, and a 1 MB cap on request bodies.</li>
+</ul>
+
+<h2>The fix broke a feature</h2>
+<p>The sign-up form still has an “I’m an instructor” option, and it still sends <code>"role": "teacher"</code>. The server now ignores it, and nothing else in the API can make someone a teacher. Closing the hole also closed the door.</p>
+<p>The right design is a request-and-approve flow: anyone can ask for teacher access, and only an admin can grant it. Payments are unfinished too: courses have a price, but nothing charges it yet.</p>
+      </div>
+    </article>
+
+    <nav class="pager" aria-label="More posts">
+      <a class="pager__link card" href="../cifar-10-subset/index.html">
+        <p class="pager__dir">← Newer</p>
+        <p class="pager__title">Sixteen experiments on 5,000 images, one change at a time</p>
+      </a>
+      <a class="pager__link pager__link--next card" href="../cpu-scheduler/index.html">
+        <p class="pager__dir">Older →</p>
+        <p class="pager__title">Throwing away a simulator to build an explainer</p>
+      </a>
+    </nav>
+
+    <aside class="invite card" aria-label="Work with me">
+      <span class="stamp" aria-hidden="true"><span class="stamp__face">pv</span></span>
+      <div class="invite__say">
+        <p class="invite__title">Work with me</p>
+        <p class="invite__line">Hiring for an engineering role, or have something you want built? Tell me what you have in mind.</p>
+      </div>
+      <a class="invite__do" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Send me a note<span class="sr-only"> about working together, by email</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      </a>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__line">
+      <span>Pranay Vishwakarma</span>
+      <span class="footer__year">2026</span>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js"></script>
+</body>
+</html>

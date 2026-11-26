@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>From a macOS daemon to a browser extension — Pranay Vishwakarma</title>
+  <meta name="description" content="My screen-time tracker began as a background program that asked Chrome, through AppleScript, which tab was open. Rewriting it as an extension made it simpler, and taught me how Manifest V3 forgets.">
+  <meta name="author" content="Pranay Vishwakarma">
+  <meta name="theme-color" content="#faf9f7">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="From a macOS daemon to a browser extension — Pranay Vishwakarma">
+  <meta property="og:description" content="My screen-time tracker began as a background program that asked Chrome, through AppleScript, which tab was open. Rewriting it as an extension made it simpler, and taught me how Manifest V3 forgets.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@400,401,500,600&display=swap">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <main id="main" tabindex="-1" class="page page--wide" style="--select: var(--color-accent-ochre)">
+    <nav class="nav" aria-label="Sections">
+      <a class="nav__home" href="../../index.html">pranay</a>
+      <div class="nav__links">
+        <a class="nav__link" href="../../index.html#work" style="--tint: var(--color-accent-teal)">Work</a>
+        <a class="nav__link" href="../../index.html#builds" style="--tint: var(--color-accent-clay)">Builds</a>
+        <a class="nav__link nav__link--here" href="../index.html" style="--tint: var(--color-accent-plum)" aria-current="page">Writing</a>
+        <a class="nav__link" href="../../index.html#experience" style="--tint: var(--color-accent-indigo)">Experience</a>
+      </div>
+      <a class="nav__cta" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Work with me<span class="sr-only">, by email</span></a>
+    </nav>
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">pranay</a><span class="crumbs__sep">/</span>
+      <a href="../index.html">Writing</a><span class="crumbs__sep">/</span>
+      <span class="crumbs__here">Digital Wellbeing</span>
+    </nav>
+
+    <article class="letter">
+      <header>
+        <h1 class="letter__title">From a macOS daemon to a browser extension</h1>
+        <p class="letter__sub">My screen-time tracker began as a background program that asked Chrome, through AppleScript, which tab was open. Rewriting it as an extension made it simpler, and taught me how Manifest V3 forgets.</p>
+        <div class="byline">
+          <span class="byline__mark" style="--tint: var(--color-accent-ochre)" aria-hidden="true">Dw</span>
+          <div>
+            <p class="byline__who">Digital Wellbeing<span class="dot">·</span>Solo project</p>
+            <p class="byline__when">Dec 2025 — Feb 2026<span class="dot">·</span>2 min read<span class="dot">·</span><a href="https://github.com/Pranay0083/Digital-wellbeing-for-browser" rel="noreferrer" target="_blank">GitHub</a></p>
+          </div>
+        </div>
+        <ul class="chips" aria-label="Built with">
+          <li class="tag" style="--tint: var(--color-accent-ochre)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>JavaScript</li>
+          <li class="tag" style="--tint: var(--color-accent-teal)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Manifest V3</li>
+          <li class="tag" style="--tint: var(--color-accent-indigo)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>chrome.storage</li>
+          <li class="tag" style="--tint: var(--color-accent-clay)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Canvas charts</li>
+        </ul>
+      </header>
+
+      <hr class="letter__fold">
+
+      <div class="prose">
+<h2>Version one: a daemon</h2>
+<p>The first version was a Node command-line tool and background daemon for macOS. It asked Google Chrome for the active tab through AppleScript, kept time in SQLite, and warned you 5 minutes and 1 minute before a limit. It only worked with Chrome on a Mac, and it watched the browser from the outside.</p>
+<p>One commit deleted all of that and replaced it with an extension.</p>
+
+<h2>Version two: ask the browser</h2>
+<p>An extension doesn’t have to guess what the browser is doing; the browser tells it. The background worker listens for tab switches and page changes, pauses when no browser window has focus, and pauses again after 60 seconds of idle.</p>
+
+<h2>How Manifest V3 forgets</h2>
+<p>In Manifest V3, an extension’s background code is a service worker, and Chrome stops it whenever it’s been idle for a while. Any variable it held is gone. <mark>So nothing important can live in memory.</mark></p>
+<ul>
+<li>The current session, which site and since when, lives in <code>chrome.storage.session</code>, which survives the worker being stopped.</li>
+<li>A one-minute alarm (not <code>setInterval</code>, which dies with the worker) writes the time into <code>chrome.storage.local</code>, keyed by day and site.</li>
+</ul>
+
+<h2>Limits and charts</h2>
+<p>You can set a daily limit per site. Going over it shows a system notification, at most once every 30 minutes, and a full-screen overlay you can dismiss. The popup and dashboard draw their charts with a small canvas module of my own instead of a chart library. Data older than 30 days is pruned, and everything can be exported as JSON.</p>
+
+<h2>What I’d fix</h2>
+<p>Two things. Days are keyed with <code>toISOString()</code>, which is UTC, so in India the day rolls over at 5:30 in the morning. And the dashboard loads site icons from Google’s favicon service, which means the sites you visit are sent there to draw them. Both are small changes, and the second matters for a tool whose whole job is privacy-sensitive.</p>
+      </div>
+    </article>
+
+    <nav class="pager" aria-label="More posts">
+      <a class="pager__link card" href="../cilo/index.html">
+        <p class="pager__dir">← Newer</p>
+        <p class="pager__title">A carousel that turns with the scroll instead of fighting it</p>
+      </a>
+      <a class="pager__link pager__link--next card" href="../cvcp-protocol/index.html">
+        <p class="pager__dir">Older →</p>
+        <p class="pager__title">Measuring a sub-millisecond win with a millisecond clock</p>
+      </a>
+    </nav>
+
+    <aside class="invite card" aria-label="Work with me">
+      <span class="stamp" aria-hidden="true"><span class="stamp__face">pv</span></span>
+      <div class="invite__say">
+        <p class="invite__title">Work with me</p>
+        <p class="invite__line">Hiring for an engineering role, or have something you want built? Tell me what you have in mind.</p>
+      </div>
+      <a class="invite__do" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Send me a note<span class="sr-only"> about working together, by email</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      </a>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__line">
+      <span>Pranay Vishwakarma</span>
+      <span class="footer__year">2026</span>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js"></script>
+</body>
+</html>

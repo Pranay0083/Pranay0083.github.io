@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Die, and you fight for the side that killed you — Pranay Vishwakarma</title>
+  <meta name="description" content="Turncoat is a top-down multiplayer phone game played over local Wi-Fi, where every kill recruits. Its worst bug so far had nothing to do with the game.">
+  <meta name="author" content="Pranay Vishwakarma">
+  <meta name="theme-color" content="#faf9f7">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Die, and you fight for the side that killed you — Pranay Vishwakarma">
+  <meta property="og:description" content="Turncoat is a top-down multiplayer phone game played over local Wi-Fi, where every kill recruits. Its worst bug so far had nothing to do with the game.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@400,401,500,600&display=swap">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <main id="main" tabindex="-1" class="page page--wide" style="--select: var(--color-accent-clay)">
+    <nav class="nav" aria-label="Sections">
+      <a class="nav__home" href="../../index.html">pranay</a>
+      <div class="nav__links">
+        <a class="nav__link" href="../../index.html#work" style="--tint: var(--color-accent-teal)">Work</a>
+        <a class="nav__link" href="../../index.html#builds" style="--tint: var(--color-accent-clay)">Builds</a>
+        <a class="nav__link nav__link--here" href="../index.html" style="--tint: var(--color-accent-plum)" aria-current="page">Writing</a>
+        <a class="nav__link" href="../../index.html#experience" style="--tint: var(--color-accent-indigo)">Experience</a>
+      </div>
+      <a class="nav__cta" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Work with me<span class="sr-only">, by email</span></a>
+    </nav>
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">pranay</a><span class="crumbs__sep">/</span>
+      <a href="../index.html">Writing</a><span class="crumbs__sep">/</span>
+      <span class="crumbs__here">Turncoat</span>
+    </nav>
+
+    <article class="letter">
+      <header>
+        <h1 class="letter__title">Die, and you fight for the side that killed you</h1>
+        <p class="letter__sub">Turncoat is a top-down multiplayer phone game played over local Wi-Fi, where every kill recruits. Its worst bug so far had nothing to do with the game.</p>
+        <div class="byline">
+          <span class="byline__mark" style="--tint: var(--color-accent-clay)" aria-hidden="true">Tc</span>
+          <div>
+            <p class="byline__who">Turncoat<span class="dot">·</span>Solo project</p>
+            <p class="byline__when">Nov 2026<span class="dot">·</span>3 min read</p>
+          </div>
+        </div>
+        <ul class="chips" aria-label="Built with">
+          <li class="tag" style="--tint: var(--color-accent-teal)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Godot 4</li>
+          <li class="tag" style="--tint: var(--color-accent-indigo)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>GDScript</li>
+          <li class="tag" style="--tint: var(--color-accent-clay)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>ENet / UDP</li>
+          <li class="tag" style="--tint: var(--color-accent-green)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Android</li>
+        </ul>
+        <p class="disclose">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          Work in progress (version 0.12), not released. Frame rates and timings are from my own playtests on phones.
+        </p>
+      </header>
+
+      <hr class="letter__fold">
+
+      <div class="prose">
+<h2>The rule</h2>
+<p>Everyone starts with 100 power. A kill takes 10% of the victim’s power, and the victim is <strong>corrupted</strong>: they come back on the killer’s team at half power, as the lowest rank. Teams don’t lose players, they trade them. A side wins when the other has no humans left, or when the 8-minute timer runs out.</p>
+<p>That one rule needs a lot of balancing. Without help for the losing side, the first kill in a 2v2 makes it 3v1, and early matches were over in about 10 seconds. With rage alone, test matches went to more than a minute of back-and-forth. Now there are three ways back: Rage, Revenge and Kingslayer. A Grudge opens a betrayal window. Pull it off and you earn the Turncoat title; fail and you’re exposed as a Traitor. There are 5 classes with one ability each, perks to pick as your power grows, a shrine in the middle that gives power, and a closing fog that never kills.</p>
+
+<h2>One phone is the server</h2>
+<p>There is no game server. One phone hosts and decides everything for up to 16 players, over ENet on UDP.</p>
+<ul>
+<li>Other phones send only what the player is doing (move, aim, fire), 60 times a second. The host clamps it and runs the rules.</li>
+<li>The rules are pure functions over each fighter’s state. Bots go through the same input path as people.</li>
+<li>Ability and dash presses are sent as counters, not one-off events. If a packet is lost, the next one still shows the count went up, so a press arrives late instead of never.</li>
+<li>Phones find a match by broadcasting a small UDP beacon on the local network, so nobody types an IP address.</li>
+</ul>
+
+<h2>The bug: one new function broke a friend’s phone</h2>
+<p>In the first test with friends, a phone on version 0.6.0 joined a host on 0.5.0 and then couldn’t move. Its log filled with errors like <code>_bot_down: expected 1 argument, called with 6</code>. Godot numbers remote calls by the methods a script has, and 0.6.0 had added one. <mark>So every message landed on the wrong function:</mark> a “shot fired” arrived as “bot down”, and the friend’s movement never reached the right place on the host.</p>
+<p>The fix is a version handshake in Godot’s authentication step, which runs before any remote call and doesn’t depend on that numbering. If the versions differ, the joining player is told which version the host runs, and the host never lets them in.</p>
+
+<h2>Making it run on a phone</h2>
+<ul>
+<li>Drawing the map once into a texture, instead of every frame, took it from 46 to 54 fps and cut draw calls from about 790 to 530.</li>
+<li>Spreading bot thinking across frames cut the host’s tick from 2.48 ms to about 1.7 ms.</li>
+<li>Hosting eight-a-side on the large map now runs at 55 to 58 fps.</li>
+</ul>
+<p>There are 144 tests for the rules. Still untested: two phones over a hotspot, and the newest touch controls on a real phone. In the first playtest the bots made 27 of the 31 conversions, so they’ve been retuned. That tuning hasn’t met a human yet.</p>
+      </div>
+    </article>
+
+    <nav class="pager" aria-label="More posts">
+      <a class="pager__link pager__link--next card" href="../context-compact/index.html">
+        <p class="pager__dir">Older →</p>
+        <p class="pager__title">I built a context compactor for agents, and it made things worse</p>
+      </a>
+    </nav>
+
+    <aside class="invite card" aria-label="Work with me">
+      <span class="stamp" aria-hidden="true"><span class="stamp__face">pv</span></span>
+      <div class="invite__say">
+        <p class="invite__title">Work with me</p>
+        <p class="invite__line">Hiring for an engineering role, or have something you want built? Tell me what you have in mind.</p>
+      </div>
+      <a class="invite__do" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Send me a note<span class="sr-only"> about working together, by email</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      </a>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__line">
+      <span>Pranay Vishwakarma</span>
+      <span class="footer__year">2026</span>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js"></script>
+</body>
+</html>

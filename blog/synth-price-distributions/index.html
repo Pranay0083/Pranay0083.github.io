@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Forecasting the shape of a price move, not just its size — Pranay Vishwakarma</title>
+  <meta name="description" content="A prototype for CrunchDAO’s Synth challenge that predicts a whole distribution of future price changes: where the centre is, how wide it is, and how fat its tails are.">
+  <meta name="author" content="Pranay Vishwakarma">
+  <meta name="theme-color" content="#faf9f7">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Forecasting the shape of a price move, not just its size — Pranay Vishwakarma">
+  <meta property="og:description" content="A prototype for CrunchDAO’s Synth challenge that predicts a whole distribution of future price changes: where the centre is, how wide it is, and how fat its tails are.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@400,401,500,600&display=swap">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <main id="main" tabindex="-1" class="page page--wide" style="--select: var(--color-accent-green)">
+    <nav class="nav" aria-label="Sections">
+      <a class="nav__home" href="../../index.html">pranay</a>
+      <div class="nav__links">
+        <a class="nav__link" href="../../index.html#work" style="--tint: var(--color-accent-teal)">Work</a>
+        <a class="nav__link" href="../../index.html#builds" style="--tint: var(--color-accent-clay)">Builds</a>
+        <a class="nav__link nav__link--here" href="../index.html" style="--tint: var(--color-accent-plum)" aria-current="page">Writing</a>
+        <a class="nav__link" href="../../index.html#experience" style="--tint: var(--color-accent-indigo)">Experience</a>
+      </div>
+      <a class="nav__cta" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Work with me<span class="sr-only">, by email</span></a>
+    </nav>
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">pranay</a><span class="crumbs__sep">/</span>
+      <a href="../index.html">Writing</a><span class="crumbs__sep">/</span>
+      <span class="crumbs__here">Synth tracker</span>
+    </nav>
+
+    <article class="letter">
+      <header>
+        <h1 class="letter__title">Forecasting the shape of a price move, not just its size</h1>
+        <p class="letter__sub">A prototype for CrunchDAO’s Synth challenge that predicts a whole distribution of future price changes: where the centre is, how wide it is, and how fat its tails are.</p>
+        <div class="byline">
+          <span class="byline__mark" style="--tint: var(--color-accent-green)" aria-hidden="true">Sy</span>
+          <div>
+            <p class="byline__who">Synth tracker<span class="dot">·</span>Solo project</p>
+            <p class="byline__when">Jun 2026<span class="dot">·</span>2 min read</p>
+          </div>
+        </div>
+        <ul class="chips" aria-label="Built with">
+          <li class="tag" style="--tint: var(--color-accent-indigo)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Python</li>
+          <li class="tag" style="--tint: var(--color-accent-teal)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>NumPy / SciPy</li>
+          <li class="tag" style="--tint: var(--color-accent-green)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Ridge regression</li>
+          <li class="tag" style="--tint: var(--color-accent-plum)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>CRPS</li>
+        </ul>
+        <p class="disclose">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          A prototype, trained and tested on simulated prices only, so it has no real-market or competition result. The repository is private.
+        </p>
+      </header>
+
+      <hr class="letter__fold">
+
+      <div class="prose">
+<h2>The task</h2>
+<p>Most forecasts give one number: the price will be 102 tomorrow. CrunchDAO’s Synth challenge asks for a full probability distribution of the price change, 1 hour and 24 hours ahead, for crypto, gold and tokenised stocks. The scoring rule is CRPS, which rewards a forecast for being both centred in the right place and as narrow as it can honestly be.</p>
+
+<h2>Three parameters, three small models</h2>
+<p>I used a Student-t distribution, which has a centre (μ), a width (σ) and a tail parameter (ν). The lower ν is, the more often extreme moves happen, which is how real prices behave. Each parameter gets its own simple model:</p>
+<ul>
+<li><strong>μ, the centre:</strong> a ridge regression on drift, momentum, cyclical time, volatility and regime features.</li>
+<li><strong>σ, the width:</strong> a second ridge regression, trained on the size of the first model’s errors. If the first model tends to miss by a lot in certain conditions, the forecast widens in those conditions.</li>
+<li><strong>ν, the tails:</strong> taken from the recent kurtosis of returns, so the tails fatten when the market has been jumpy.</li>
+</ul>
+<p><mark>The width model learns from the centre model’s mistakes</mark>, which is the idea I like most here. It’s cheap, and it turns “how wrong am I usually?” into part of the forecast.</p>
+
+<h2>Keeping the evaluation honest</h2>
+<p>Prices are snapped to a 5-minute grid, gaps are filled and returns are clipped at 5 standard deviations. The data is split 70/15/15 in time order, with a purge and an embargo between the parts. Features look back over a window, so without the gap, the last training rows and the first test rows would share data. The ridge penalty is picked with a walk-forward search.</p>
+
+<h2>Where it stands</h2>
+<p>On simulated BTC prices at the 24-hour horizon, the model’s test CRPS was 262.6, against 341.0 for a rolling-window baseline. That’s lower, so better, but it’s a test on synthetic data. Fitted weights exist for five assets (BTC, ETH, SOL, gold and SPY), and everything else falls back to the baseline. The real test is real prices, and it hasn’t had that yet.</p>
+      </div>
+    </article>
+
+    <nav class="pager" aria-label="More posts">
+      <a class="pager__link card" href="../unmask/index.html">
+        <p class="pager__dir">← Newer</p>
+        <p class="pager__title">A security report that refuses to say “safe”</p>
+      </a>
+      <a class="pager__link pager__link--next card" href="../habit-tracker/index.html">
+        <p class="pager__dir">Older →</p>
+        <p class="pager__title">A habit tracker, and why a day is not a timestamp</p>
+      </a>
+    </nav>
+
+    <aside class="invite card" aria-label="Work with me">
+      <span class="stamp" aria-hidden="true"><span class="stamp__face">pv</span></span>
+      <div class="invite__say">
+        <p class="invite__title">Work with me</p>
+        <p class="invite__line">Hiring for an engineering role, or have something you want built? Tell me what you have in mind.</p>
+      </div>
+      <a class="invite__do" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Send me a note<span class="sr-only"> about working together, by email</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      </a>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__line">
+      <span>Pranay Vishwakarma</span>
+      <span class="footer__year">2026</span>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js"></script>
+</body>
+</html>

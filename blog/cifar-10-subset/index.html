@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sixteen experiments on 5,000 images, one change at a time — Pranay Vishwakarma</title>
+  <meta name="description" content="How far does a small CNN get on a tenth of CIFAR-10? From 54.7% to 77% on validation, and the biggest jump came from something that first looked like it hurt.">
+  <meta name="author" content="Pranay Vishwakarma">
+  <meta name="theme-color" content="#faf9f7">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sixteen experiments on 5,000 images, one change at a time — Pranay Vishwakarma">
+  <meta property="og:description" content="How far does a small CNN get on a tenth of CIFAR-10? From 54.7% to 77% on validation, and the biggest jump came from something that first looked like it hurt.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@400,401,500,600&display=swap">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <main id="main" tabindex="-1" class="page page--wide" style="--select: var(--color-accent-green)">
+    <nav class="nav" aria-label="Sections">
+      <a class="nav__home" href="../../index.html">pranay</a>
+      <div class="nav__links">
+        <a class="nav__link" href="../../index.html#work" style="--tint: var(--color-accent-teal)">Work</a>
+        <a class="nav__link" href="../../index.html#builds" style="--tint: var(--color-accent-clay)">Builds</a>
+        <a class="nav__link nav__link--here" href="../index.html" style="--tint: var(--color-accent-plum)" aria-current="page">Writing</a>
+        <a class="nav__link" href="../../index.html#experience" style="--tint: var(--color-accent-indigo)">Experience</a>
+      </div>
+      <a class="nav__cta" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Work with me<span class="sr-only">, by email</span></a>
+    </nav>
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">pranay</a><span class="crumbs__sep">/</span>
+      <a href="../index.html">Writing</a><span class="crumbs__sep">/</span>
+      <span class="crumbs__here">CIFAR-10 subset</span>
+    </nav>
+
+    <article class="letter">
+      <header>
+        <h1 class="letter__title">Sixteen experiments on 5,000 images, one change at a time</h1>
+        <p class="letter__sub">How far does a small CNN get on a tenth of CIFAR-10? From 54.7% to 77% on validation, and the biggest jump came from something that first looked like it hurt.</p>
+        <div class="byline">
+          <span class="byline__mark" style="--tint: var(--color-accent-green)" aria-hidden="true">Cf</span>
+          <div>
+            <p class="byline__who">CIFAR-10 subset<span class="dot">·</span>Solo project</p>
+            <p class="byline__when">Feb 2026 — Apr 2026<span class="dot">·</span>2 min read<span class="dot">·</span><a href="https://github.com/Pranay0083/CIFAR-10-subset-CNN-experiments" rel="noreferrer" target="_blank">GitHub</a></p>
+          </div>
+        </div>
+        <ul class="chips" aria-label="Built with">
+          <li class="tag" style="--tint: var(--color-accent-clay)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>PyTorch</li>
+          <li class="tag" style="--tint: var(--color-accent-indigo)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>CNNs</li>
+          <li class="tag" style="--tint: var(--color-accent-green)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Ablation study</li>
+          <li class="tag" style="--tint: var(--color-accent-ochre)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Jupyter</li>
+        </ul>
+      </header>
+
+      <hr class="letter__fold">
+
+      <div class="prose">
+        <figure>
+          <img src="../../assets/blog/cifar-accuracy.jpg" alt="Bar chart of peak validation accuracy for 16 experiments in five phases. It starts at 54.7% for the baseline, reaches 64.2% with wide filters and 66.8% with dropout, dips to 61.8% when augmentation is added at 15 epochs, and jumps to 77.0% with augmentation at 50 epochs." width="1600" height="616" loading="lazy" decoding="async">
+          <figcaption>Peak validation accuracy for each experiment. Every run is 15 epochs except the last, which is 50.</figcaption>
+        </figure>
+<h2>The setup</h2>
+<p>CIFAR-10 has 60,000 small colour images in 10 classes. I used 5,000 of them for training, 500 per class, which makes overfitting the main enemy. A further 1,000 images were used for validation, and the remaining 9,000 test images were locked away until the very end.</p>
+<p>The rule was one change per experiment, each in its own notebook, so every gain or loss can be pinned on something. Training used Adam, batches of 64 and 15 epochs, keeping the checkpoint with the best validation accuracy.</p>
+
+<h2>The phases</h2>
+<ol>
+<li><strong>Baseline:</strong> a small CNN, then BatchNorm, dropout and augmentation tried one at a time. 54.7% to 56.1%.</li>
+<li><strong>Architecture:</strong> more depth, global average pooling, stacked blocks, wider filters (64 → 128 → 256), skip connections and a OneCycle schedule. Wider filters won, at 64.2%.</li>
+<li><strong>Regularisation:</strong> weight decay and label smoothing. Up to 61.4%.</li>
+<li><strong>Dropout:</strong> the wide network with dropout reached 66.8%.</li>
+<li><strong>Augmentation:</strong> flips, small rotations and crops.</li>
+</ol>
+
+<h2>The result that looked wrong</h2>
+<p>Adding augmentation to the wide network made it worse: 61.8%, down from 66.8%. Taken at face value, that says augmentation doesn’t help on this data.</p>
+<p>But augmentation makes the training task harder on purpose. Every epoch the model sees a slightly different version of each image, so it needs more epochs to learn from them. Fifteen wasn’t enough. With 50 epochs and a OneCycle learning-rate schedule, <mark>the same model reached 77.0%</mark>, the best result by far.</p>
+<p>To be precise, that run changed two things at once, the epoch count and the schedule, so I can’t split the credit between them. What it does show is that “this technique hurts” can really mean “this technique needs a different budget”.</p>
+
+<h2>The final test</h2>
+<p>A final model, retrained with a slightly different augmentation, was scored once on the 9,000 held-out test images: <strong>79.3% accuracy</strong> and a macro F1 of 0.793, with 1.15 million parameters. Cats were the hardest class (F1 0.637) and cars the easiest (0.897), a common pattern on CIFAR.</p>
+
+<h2>What I’d tighten</h2>
+<p>The study isn’t perfectly controlled. Early phases normalised images one way and later phases another, and the regularisation phase built on the stacked-block model rather than the better wide one. If I ran it again, I’d fix the pipeline before the first experiment and change nothing else along the way.</p>
+      </div>
+    </article>
+
+    <nav class="pager" aria-label="More posts">
+      <a class="pager__link card" href="../mini-os/index.html">
+        <p class="pager__dir">← Newer</p>
+        <p class="pager__title">Writing malloc for a toy operating system</p>
+      </a>
+      <a class="pager__link pager__link--next card" href="../thinkbox/index.html">
+        <p class="pager__dir">Older →</p>
+        <p class="pager__title">Reopening my first full-stack app found an admin backdoor</p>
+      </a>
+    </nav>
+
+    <aside class="invite card" aria-label="Work with me">
+      <span class="stamp" aria-hidden="true"><span class="stamp__face">pv</span></span>
+      <div class="invite__say">
+        <p class="invite__title">Work with me</p>
+        <p class="invite__line">Hiring for an engineering role, or have something you want built? Tell me what you have in mind.</p>
+      </div>
+      <a class="invite__do" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Send me a note<span class="sr-only"> about working together, by email</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      </a>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__line">
+      <span>Pranay Vishwakarma</span>
+      <span class="footer__year">2026</span>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js"></script>
+</body>
+</html>

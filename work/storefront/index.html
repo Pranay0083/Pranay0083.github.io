@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>StoreFront — Pranay Vishwakarma</title>
+  <meta name="description" content="A full-stack e-commerce platform with an AI shopping assistant: race-safe checkout, exactly-once payments, a pricing engine and an eval-tested agent.">
+  <meta name="theme-color" content="#faf9f7">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@400,401,500,600&display=swap">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <main id="main" tabindex="-1" class="page page--wide" style="--select: var(--color-accent-teal)">
+    <nav class="nav" aria-label="Sections">
+      <a class="nav__home" href="../../index.html">pranay</a>
+      <div class="nav__links">
+        <a class="nav__link nav__link--here" href="../../index.html#work" style="--tint: var(--color-accent-teal)" aria-current="page">Work</a>
+        <a class="nav__link" href="../../index.html#builds" style="--tint: var(--color-accent-clay)">Builds</a>
+        <a class="nav__link" href="../../index.html#experience" style="--tint: var(--color-accent-indigo)">Experience</a>
+      </div>
+      <a class="nav__cta" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Work with me<span class="sr-only">, by email</span></a>
+    </nav>
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">pranay</a><span class="crumbs__sep">/</span>
+      <a href="../../index.html#work">Work</a><span class="crumbs__sep">/</span>
+      <span class="crumbs__here">StoreFront</span>
+    </nav>
+
+    <article class="letter">
+      <header>
+        <h1 class="letter__title">StoreFront</h1>
+        <p class="letter__sub">A full-stack e-commerce platform with an AI shopping assistant, built to stay correct when everyone checks out at once.</p>
+        <div class="byline">
+          <img class="byline__logo" src="../../assets/logos/storefront.svg" alt="" width="36" height="36">
+          <div>
+            <p class="byline__who">Solo project</p>
+            <p class="byline__when">Feb 2026 — Present<span class="dot">·</span>262 commits<span class="dot">·</span><a href="https://github.com/Pranay0083/StoreFront" rel="noreferrer" target="_blank">GitHub</a></p>
+          </div>
+        </div>
+        <ul class="chips" aria-label="What StoreFront does">
+          <li class="tag" style="--tint: var(--color-accent-green)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Race-safe checkout</li>
+          <li class="tag" style="--tint: var(--color-accent-teal)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Exactly-once payments</li>
+          <li class="tag" style="--tint: var(--color-accent-ochre)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Pricing engine</li>
+          <li class="tag" style="--tint: var(--color-accent-plum)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>AI assistant</li>
+          <li class="tag" style="--tint: var(--color-accent-indigo)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Agent evals</li>
+          <li class="tag" style="--tint: var(--color-accent-clay)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Load-tested</li>
+        </ul>
+        <p class="disclose">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          Load-test numbers come from k6 runs on a single M2 laptop, not production traffic. Eval results are single runs on the Groq free tier.
+        </p>
+      </header>
+
+      <hr class="letter__fold">
+
+      <div class="prose">
+        <figure>
+          <img src="../../assets/work/storefront.svg" alt="A grid of 300 squares, one per buyer. The first 50 are green for completed orders and the rest are grey; beside it the counts read 50 sold, 250 clean sold-out responses, 0 oversold." width="960" height="540">
+          <figcaption>The test that shaped checkout: 300 buyers, 50 units, one outcome allowed.</figcaption>
+        </figure>
+
+        <h2 id="what-it-is">What it is</h2>
+        <p>StoreFront is a complete store: a customer storefront, an admin back office, payments, promotions, search, and an assistant called Aria that can find products, price a cart and act on orders. I built all of it alone.</p>
+        <ul>
+          <li>About <strong>37k lines of TypeScript</strong>, plus about 10k lines of tests</li>
+          <li>21 backend modules, 24 pages (13 storefront, 11 admin), 88 API operations</li>
+          <li>10 architecture decision records and 9 design documents</li>
+        </ul>
+        <p>The stack is Next.js 15 and React 19 on the front, Express 5 with strict TypeScript and Zod on the back, MongoDB 7 for data, Redis 7 and BullMQ for caching and jobs, and Meilisearch for search.</p>
+
+        <h2 id="checkout">Checkout under contention</h2>
+        <p>The easy part of a store is the happy path. The hard part is the last unit of stock when several people want it at the same time.</p>
+        <ul>
+          <li>Checkout runs inside a MongoDB multi-document transaction, and stock is taken with a conditional decrement.</li>
+          <li>Each order holds an expiring stock reservation. A sweeper job cancels unpaid orders and releases their stock.</li>
+          <li>An append-only inventory ledger records every movement, and a reconcile endpoint checks it against actual stock.</li>
+          <li>An <code>Idempotency-Key</code> header makes retries safe: a replay gets the stored response, and a different body still in flight gets a 409.</li>
+          <li>Checkout re-checks the price the customer saw, and refuses if it changed.</li>
+        </ul>
+        <p><mark>300 buyers raced for 50 units. Exactly 50 sold, the other 250 got a clean “sold out”, stock never went negative, and the ledger had 0 mismatches.</mark></p>
+        <p>The first version was correct but slow: transactions for the same product kept aborting each other. A per-product lock queue with jittered retry brought checkout p95 from <strong>36.5 s to 2.3 s</strong> and aborted transactions from about 13,300 to <strong>0</strong>.</p>
+
+        <h2 id="payments">Payments that land exactly once</h2>
+        <p>Payments go through Razorpay (cards, UPI, netbanking) or a demo gateway, swapped behind one interface, with a circuit breaker on gateway calls. Webhooks are HMAC-verified, de-duplicated and processed in background jobs.</p>
+        <p>The tricky case is the race between the browser confirming a payment and the provider’s webhook arriving. Both paths can try to mark the order paid; only one is allowed to. A payment that arrives after its reservation expired is refunded automatically, and refunds run as a saga with compensating steps, down to individual line items.</p>
+        <p>In a test of <strong>6,002 webhook deliveries</strong>, half sent as concurrent duplicate pairs, 150 were accepted and 5,852 duplicates ignored. Every order was processed exactly once at 300 requests a second, with a p95 of 3.1 ms.</p>
+
+        <h2 id="pricing">A pricing engine that finds the best deal</h2>
+        <p>Promotions are stored as versioned JSON rules, not code. There are 8 types: fixed bundles, mix-and-match, buy-X-get-Y, spend tiers, percentage and flat codes, free shipping, flash sales, and clearance by inventory age. Conditions nest with AND, OR and NOT.</p>
+        <p>When offers overlap, a <strong>branch-and-bound search</strong> picks the combination that saves the customer the most, with a heuristic fallback if it runs out of budget. Money is stored as integer paise, and discounts are split across line items to the exact paisa.</p>
+        <ul>
+          <li>20-item carts against 30 active promotions priced optimally in <strong>14 ms p95</strong>.</li>
+          <li>Branch-and-bound beat a greedy approach on 26 of 40 hard test carts.</li>
+          <li>Property-based tests check the engine against a brute-force model.</li>
+        </ul>
+        <p>The engine also explains itself, and suggests near misses like “Add 1 more tee to save ₹300”.</p>
+
+        <h2 id="aria">Aria, the shopping assistant</h2>
+        <p>Aria has 11 tools: search and catalog lookups, best price and bundle suggestions, order status, and account actions like adding to cart, cancelling an order or requesting a refund. It runs on a provider interface with Groq and Claude implementations, and streams replies over Server-Sent Events.</p>
+        <ul>
+          <li><strong>Nothing changes without a yes.</strong> Tools that change state create a pending request that the customer confirms first.</li>
+          <li><strong>No LLM math.</strong> Pricing questions go to the pricing engine, so the numbers are always the engine’s numbers.</li>
+          <li><strong>Prompt-injection guards:</strong> tool output and user text are isolated in XML tags, instruction-like phrases are cleaned out, write actions are checked against intent, and tool calls are rate-limited per turn.</li>
+          <li>Token use, latency and cost per conversation go to Prometheus and the admin dashboard.</li>
+        </ul>
+        <p>The same tool registry also generates an MCP server over HTTP, so external clients like Claude Desktop or Cursor get read-only access to the catalog and pricing without the two drifting apart.</p>
+
+        <h2 id="evals">Testing the assistant like code</h2>
+        <p>An assistant that can cancel orders needs tests. I wrote an eval suite of <strong>34 scenarios</strong> with 104 checks across tool choice, outcome, grounding, database state after confirmation, and safety. Grading is deterministic code, not an LLM judge, and agents run for real against a seeded database.</p>
+        <p>Six negative-control tests confirm the grader actually catches broken agents. On this suite, <code>gpt-oss-120b</code> passed 34 of 34 scenarios at about 4.6k tokens per conversation, against 82% and 88% for two other models. No model broke a safety check.</p>
+        <p>The suite found three real bugs, including malformed tool calls that crashed about 6% of sessions.</p>
+
+        <h2 id="load">Load tests</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Scenario</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td>Browse, 1k products</td><td>1,761 req/s at 7.3 ms p95, 98.9% cache hit ratio</td></tr>
+              <tr><td>Browse, 20k products</td><td>939 req/s at 10.6 ms p95</td></tr>
+              <tr><td>Search autocomplete</td><td>2.7 ms p95</td></tr>
+              <tr><td>Soak test</td><td>20 min, 236k requests, 0 errors, p95 9.7 ms, flat memory</td></tr>
+              <tr><td>Out-of-memory fix</td><td>Recommendations used to crash the API (about 50% errors); now 0</td></tr>
+              <tr><td>Index fix</td><td>Documents scanned per query 20,028 → 24; p50 22 ms → 5 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="rest">Everything else</h2>
+        <ul>
+          <li><strong>Events:</strong> a transactional outbox with 11 typed domain events, idempotent BullMQ workers, retries with backoff and a dead-letter queue admins can inspect.</li>
+          <li><strong>Security:</strong> rotating refresh-token families, double-submit CSRF, login throttling with constant-time responses, 7 Redis-backed rate-limit policies, and permissions across 5 roles.</li>
+          <li><strong>Frontend:</strong> Server Components with ISR revalidated by events, optimistic cart updates with rollback, and Lighthouse 99–100 on desktop.</li>
+          <li><strong>Observability:</strong> Pino logs with request IDs, Prometheus metrics, and OpenTelemetry traces in Jaeger and Grafana.</li>
+          <li><strong>Testing and CI:</strong> 505 tests across unit, integration, property-based, Playwright and k6 suites, run by 7 GitHub Actions jobs, with an OpenAPI 3.1 spec generated from Zod and checked for drift.</li>
+        </ul>
+      </div>
+    </article>
+
+    <aside class="invite card" aria-label="Work with me">
+      <span class="stamp" aria-hidden="true"><span class="stamp__face">pv</span></span>
+      <div class="invite__say">
+        <p class="invite__title">Work with me</p>
+        <p class="invite__line">Hiring for an engineering role, or have something you want built? Tell me what you have in mind.</p>
+      </div>
+      <a class="invite__do" href="mailto:0083pranay@gmail.com?subject=Work%20with%20you&amp;body=Hi%20Pranay%2C%0A%0A">Send me a note<span class="sr-only"> about working together, by email</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      </a>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__line">
+      <span>Pranay Vishwakarma</span>
+      <span class="footer__year">2026</span>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js"></script>
+</body>
+</html>
